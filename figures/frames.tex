@@ -1,0 +1,41 @@
+% From project root: tectonic -Z search-path=. -o figures figures/frames.tex
+\documentclass{misisarticle}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\vb}[1]{\mathbf{#1}}
+\begin{document}
+\setbox0=\hbox{%
+\begin{tikzpicture}[>=Stealth, scale=0.9, every node/.style={font=\small}]
+    % мир
+    % правая тройка: x -- «на нас», y -- вправо, z -- вверх
+    \draw[->, thick] (0,0) -- (1.0,0) node[below] {$y$};
+    \draw[->, thick] (0,0) -- (0,1.0) node[left] {$z$};
+    \draw[->, thick] (0,0) -- (-0.55,-0.45) node[left] {$x$};
+    \node[below] at (0.45,-0.05) {$W$};
+    % камера (траектория p_WC проходит через C)
+    \coordinate (C) at (4.4,2.85);
+    \draw[gray, dashed, thick] (0.6,1.6) .. controls (1.8,2.9) and (3.4,3.0) .. (C)
+      .. controls (5.4,2.7) and (6.0,1.8) .. (6.6,2.2)
+      node[right, black] {$\vb p_{WC}(t)$};
+    % IMU
+    \coordinate (B) at (3.0,1.85);
+    \draw[->, thick, blue] (B) -- ++(0.7,-0.3);
+    \draw[->, thick, blue] (B) -- ++(-0.2,0.75);
+    \node[blue, below] at (B) {$B$};
+    \draw[->, thick, red] (C) -- ++(0.7,-0.15);
+    \draw[->, thick, red] (C) -- ++(0.15,0.7);
+    \node[red] at (4.8,3.2) {$C$};
+    % рычаг
+    \draw[->, thick] (B) -- (C) node[pos=0.55, below right] {$\vb p_{BC}$};
+    % радиус-вектор
+    \draw[->, thin] (0,0) -- (B) node[midway, above left] {$\vb p_{WB}$};
+  \end{tikzpicture}%
+}
+\hoffset=-1in
+\voffset=-1in
+\dimen0=\dimexpr\ht0+\dp0+4pt\relax
+\dimen2=\dimexpr\wd0+4pt\relax
+\shipout\vbox{\special{papersize=\the\dimen2,\the\dimen0}\kern2pt\hbox{\kern2pt\box0}}
+\end{document}
